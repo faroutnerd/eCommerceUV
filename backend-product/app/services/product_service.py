@@ -3,6 +3,8 @@ from app.exceptions import ProductNotFoundError
 from app.models.product import Product
 from app.repositories import product_repository
 
+from app.clients import user_client
+
 def _find_or_fail(session, product_id):
     product = product_repository.find_by_id(session, product_id)
     if product is None:
@@ -18,6 +20,7 @@ def get_product(product_id):
         return _find_or_fail(session, product_id)
 
 def create_product(data):
+    user_client.ensure_user_exists(data["seller_id"])
     with SessionLocal() as session:
         product = Product(**data)
         product_repository.add(session, product)
@@ -26,6 +29,7 @@ def create_product(data):
         return product
 
 def update_product(product_id, data):
+    user_client.ensure_user_exists(data["seller_id"])
     with SessionLocal() as session:
         product = _find_or_fail(session, product_id)
         for key, value in data.items():
