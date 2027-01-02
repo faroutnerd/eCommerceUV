@@ -1,6 +1,7 @@
 from flask import Blueprint, request
 from app.schemas.product_schema import product_schema
 from app.services import product_service
+from ecommerce_common.responses import success
 
 product_bp = Blueprint("products", __name__)
 

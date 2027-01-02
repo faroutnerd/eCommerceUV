@@ -1,7 +1,8 @@
 from flask import Flask
 # from app.controllers.health_controller import health_bp
 from app.controllers.product_controller import product_bp
-from app.error_handlers import register_error_handlers
+# from app.error_handlers import register_error_handlers
+from ecommerce_common.errors import register_error_handlers
 from ecommerce_common.health import create_health_blueprint
 from app.database import engine
 

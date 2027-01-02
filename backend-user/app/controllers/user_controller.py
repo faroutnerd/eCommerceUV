@@ -1,7 +1,7 @@
 from flask import Blueprint, request
 from app.schemas.user_schema import user_schema
 from app.services import user_service
-
+from ecommerce_common.responses import success
 user_bp = Blueprint("users", __name__)
 
 @user_bp.post("/users")
